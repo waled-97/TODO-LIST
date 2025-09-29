@@ -1,24 +1,50 @@
-import logo from './logo.svg';
 import './App.css';
+import TodoList from './components/TodoList/TodoList';
+import { ConfigProvider } from 'antd';
+import { TodosContext } from './Coontexts/TodosContext';
+import { useState } from 'react';
+import { v4 as uuidv4 } from 'uuid';
+
+
+const theme = {
+  token: {
+    fontFamily: "Almarai",
+  }
+  
+}
+const initialTodos = [
+  {
+    id: uuidv4(),
+    title: "قراءة كتاب",
+    details: 'سلام عليكم ورحمة الله',
+    isCompleted: false
+  },
+  {
+    id: uuidv4(),
+    title: "قراءة كتاب",
+    details: 'سلام عليكم ورحمة الله',
+    isCompleted: false
+  },
+  {
+    id: uuidv4(),
+    title: "قراءة كتاب",
+    details: 'سلام عليكم ورحمة الله',
+    isCompleted: false
+  }
+]
+
+
 
 function App() {
+  const [todos, setTodos] = useState(initialTodos);
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ConfigProvider theme={theme}>
+      <div className="App" style={{ display: "flex", justifyContent: "center", alignItems: "center", backgroundColor: "#F5F3FF", height: "100vh", direction: "rtl", fontFamily: "Almarai" }}>
+        <TodosContext.Provider value={{todos , setTodos}}>
+          <TodoList />
+        </TodosContext.Provider>
+      </div>
+    </ConfigProvider>
   );
 }
 

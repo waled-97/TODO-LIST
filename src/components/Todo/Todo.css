@@ -1,0 +1,23 @@
+.flex{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.iconButton{
+    transition: all 0.2s !important;
+}
+.iconButton:hover{
+    box-shadow: 0px 7px 7px rgba(0, 0, 0, 0.1);
+    background-color: #c5c5c5 !important;
+}
+
+.todoCard{
+    transition: all 0.2s !important;
+}
+
+.todoCard:hover{
+    padding-bottom: 24px;
+    padding-top: 24px;
+    box-shadow: 0px 7px 7px rgba(0, 0, 0, 0.1);
+}
